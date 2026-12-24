@@ -20,9 +20,16 @@ client = Groq(api_key=GROQ_API_KEY) if GROQ_API_KEY else None
 
 app = FastAPI(title="MedBrief API")
 
+ALLOWED_ORIGINS = [
+    "https://inceptrix-medbrief.vercel.app",
+    "http://localhost:5173",
+    "http://127.0.0.1:5173",
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=ALLOWED_ORIGINS,
+    allow_origin_regex=r"^https://inceptrix-medbrief.*\.vercel\.app$",
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -84,11 +91,6 @@ Return ONLY a valid JSON object with EXACTLY these keys:
 }
 """
 
-from dotenv import load_dotenv
-from fastapi import FastAPI, HTTPException
-from fastapi.middleware.cors import CORSMiddleware
-from groq import Groq
-from pydantic import BaseModel
 
 class SummarizeRequest(BaseModel):
     patient_name: str
