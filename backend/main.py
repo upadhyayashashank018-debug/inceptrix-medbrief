@@ -84,6 +84,11 @@ Return ONLY a valid JSON object with EXACTLY these keys:
 }
 """
 
+from dotenv import load_dotenv
+from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
+from groq import Groq
+from pydantic import BaseModel
 
 class SummarizeRequest(BaseModel):
     patient_name: str
